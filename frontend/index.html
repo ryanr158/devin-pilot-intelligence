@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Devin Pilot Intelligence</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">DPI</span>
+        <div>
+          <h1>Devin Pilot Intelligence</h1>
+          <p class="tagline">Where should an AI software engineer be deployed first?</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="analysis-meta" id="analysis-meta"></div>
+        <button class="btn secondary" id="open-run">New analysis</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="overview">Overview</button>
+      <button class="tab" data-view="opportunities">Opportunities</button>
+      <button class="tab" data-view="pilot">Pilot plan</button>
+      <button class="tab" data-view="repositories">Repositories</button>
+      <button class="tab" data-view="experiments">Experiments</button>
+      <button class="tab" data-view="method">Methodology</button>
+    </nav>
+
+    <main id="main">
+      <div class="loading" id="loading">Loading analysis…</div>
+      <section class="view" id="view-overview" hidden></section>
+      <section class="view" id="view-opportunities" hidden></section>
+      <section class="view" id="view-pilot" hidden></section>
+      <section class="view" id="view-repositories" hidden></section>
+      <section class="view" id="view-experiments" hidden></section>
+      <section class="view" id="view-method" hidden></section>
+    </main>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="drawer" id="drawer" hidden>
+      <button class="drawer-close" id="drawer-close" aria-label="Close">×</button>
+      <div id="drawer-body"></div>
+    </aside>
+
+    <div class="modal-backdrop" id="run-modal" hidden>
+      <div class="modal">
+        <h2>Run a new analysis</h2>
+        <p class="muted">
+          Demo mode generates a synthetic engineering organization and analyzes it with the
+          same pipeline used for live GitHub data. A GitHub run needs <code>GITHUB_TOKEN</code>
+          in the server environment.
+        </p>
+        <label>
+          Source
+          <select id="run-source">
+            <option value="demo">Demo (synthetic organization)</option>
+            <option value="github">GitHub organization</option>
+          </select>
+        </label>
+        <label>
+          Organization
+          <input id="run-org" type="text" value="northwind-labs" />
+        </label>
+        <label>
+          Repositories <span class="muted">(optional, comma separated)</span>
+          <input id="run-repos" type="text" placeholder="all repositories" />
+        </label>
+        <p class="error" id="run-error" hidden></p>
+        <div class="modal-actions">
+          <button class="btn secondary" id="run-cancel">Cancel</button>
+          <button class="btn" id="run-submit">Run analysis</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/assets/app.js" type="module"></script>
+  </body>
+</html>
