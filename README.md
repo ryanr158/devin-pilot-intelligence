@@ -64,7 +64,8 @@ on-disk response caching, and 404s on repositories you cannot see.
 | `devin-pilot list [--limit N]` | List stored analyses |
 | `devin-pilot show [ANALYSIS_ID] [--top N]` | Re-print a stored analysis |
 | `devin-pilot opportunity OPP_ID [--analysis ID]` | Score derivation, evidence table and pilot plan for one opportunity |
-| `devin-pilot experiment OPP_ID [--difficulty-bias X]` | Run the pilot through the simulated executor and compare prediction with observation |
+| `devin-pilot experiment OPPORTUNITY_ID [--difficulty-bias X]` | Start a new simulated run of that opportunity's pilot and compare prediction with observation |
+| `devin-pilot experiments [EXPERIMENT_ID] [--analysis ID]` | List stored runs, or re-print one |
 | `devin-pilot export PATH [--include-tasks]` | Write a stored report to JSON |
 | `devin-pilot serve [--host --port --reload]` | Serve the dashboard and API |
 | `devin-pilot version` | Print the version |

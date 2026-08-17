@@ -100,6 +100,20 @@ def test_experiment_labels_its_output_as_simulated(stored: AnalysisReport) -> No
     assert "simulated" in result.stdout.lower()
 
 
+def test_experiments_lists_stored_runs_and_reprints_one(stored: AnalysisReport) -> None:
+    pilot = next(item for item in stored.opportunities if item.pilot is not None)
+    runner.invoke(cli.app, ["experiment", pilot.id, "--analysis", stored.id])
+
+    listed = runner.invoke(cli.app, ["experiments", "--analysis", stored.id])
+    assert listed.exit_code == 0
+    assert "Experiment runs" in listed.stdout
+
+    run = cli._service().list_experiments(stored.id)[0]
+    reprinted = runner.invoke(cli.app, ["experiments", run.id])
+    assert reprinted.exit_code == 0
+    assert "simulated" in reprinted.stdout.lower()
+
+
 def test_experiment_refuses_human_led_work(stored: AnalysisReport) -> None:
     result = runner.invoke(
         cli.app, ["experiment", stored.human_led[0].id, "--analysis", stored.id]

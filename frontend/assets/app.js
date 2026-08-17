@@ -381,7 +381,7 @@ function experimentPanel(run) {
       <div class="kv">
         <div><div class="label">Predicted suitability</div><div class="value">${fmtNum(comparison.predicted_suitability)}</div></div>
         <div><div class="label">Predicted completion</div><div class="value">${fmtPct(comparison.predicted_completion_rate)}</div></div>
-        <div><div class="label">Observed completion</div><div class="value">${fmtPct(comparison.observed_completion_rate)}</div></div>
+        <div><div class="label">Observed completion${run.is_simulated ? " (simulated)" : ""}</div><div class="value">${fmtPct(comparison.observed_completion_rate)}</div></div>
         <div><div class="label">Completion error</div><div class="value">${fmtNum(comparison.completion_rate_error * 100, 0)} pts</div></div>
         <div><div class="label">Predicted / observed files</div><div class="value">${fmtNum(comparison.predicted_median_files, 0)} / ${fmtNum(comparison.observed_median_files, 0)}</div></div>
         <div><div class="label">Predicted / observed minutes</div><div class="value">${fmtNum(comparison.predicted_median_minutes, 0)} / ${fmtNum(comparison.observed_median_minutes, 0)}</div></div>

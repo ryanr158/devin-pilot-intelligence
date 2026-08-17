@@ -143,13 +143,19 @@ def opportunity(
 
 @app.command()
 def experiment(
-    opportunity_id: str = typer.Argument(..., help="Opportunity whose pilot to run."),
+    opportunity_id: str = typer.Argument(
+        ..., metavar="OPPORTUNITY_ID", help="Opportunity id (as printed by `analyze`/`show`)."
+    ),
     analysis_id: str | None = typer.Option(None, "--analysis", "-a"),
     difficulty_bias: float = typer.Option(
         0.0, "--difficulty-bias", help="Shift the simulator's success probability (-0.5..0.5)."
     ),
 ) -> None:
-    """Run a pilot through the simulated executor and compare prediction with observation."""
+    """Run a pilot through the simulated executor and compare prediction with observation.
+
+    Takes an *opportunity* id and starts a new simulated run each time. Use
+    `devin-pilot experiments` to list or re-print runs that already happened.
+    """
     service = _service()
     try:
         report = (
@@ -165,6 +171,47 @@ def experiment(
         _fail(error)
         return
     _print_experiment(run)
+
+
+@app.command("experiments")
+def list_experiments(
+    experiment_id: str | None = typer.Argument(
+        None, metavar="[EXPERIMENT_ID]", help="Re-print one stored run instead of listing."
+    ),
+    analysis_id: str | None = typer.Option(None, "--analysis", "-a"),
+) -> None:
+    """List stored experiment runs, or re-print one by id."""
+    service = _service()
+    try:
+        if experiment_id is not None:
+            _print_experiment(service.get_experiment(experiment_id))
+            return
+        runs = service.list_experiments(analysis_id)
+    except DevinPilotError as error:
+        _fail(error)
+        return
+    if not runs:
+        console.print("[yellow]No experiment runs stored yet.[/]")
+        return
+    table = Table(title="Experiment runs", box=None, header_style="dim")
+    left_aligned = {"id", "opportunity", "executor"}
+    for column in ("id", "opportunity", "executor", "simulated", "tasks", "completion"):
+        table.add_column(column, justify="left" if column in left_aligned else "right")
+    for run in runs:
+        completion = (
+            "—"
+            if run.comparison is None
+            else f"{run.comparison.observed_completion_rate:.0%}"
+        )
+        table.add_row(
+            run.id,
+            run.opportunity_id,
+            run.executor,
+            "yes" if run.is_simulated else "no",
+            str(len(run.results)),
+            completion,
+        )
+    console.print(table)
 
 
 @app.command()
