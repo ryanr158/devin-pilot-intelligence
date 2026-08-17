@@ -518,6 +518,10 @@ tbody tr.clickable:hover {
   overflow-x: auto;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
